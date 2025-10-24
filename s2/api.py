@@ -174,9 +174,9 @@ def get_author(
 
     if r.ok:
         if return_json:
-            return r.json()
-        else:
             return S2Author(**r.json())
+        else:
+            return r.json()
     # I found I was getting 403 Forbidden errors when exceeding rate limits
     elif r.status_code in [429, 403] and retries > 0:
         logger.warning(f"Error {r.status_code} on author {authorId}: "
