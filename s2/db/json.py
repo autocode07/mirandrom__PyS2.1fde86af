@@ -112,7 +112,7 @@ class JsonS2PaperDB(MutableMapping):
         self.paperIds.add(k)
 
 
-class JsonS2AuthorDB(MutableMapping):
+class JsonS2AuthorDB():
     """Dict-like interface to store S2Authors as jsons and retrieve as S2Authors
 
     Note:
