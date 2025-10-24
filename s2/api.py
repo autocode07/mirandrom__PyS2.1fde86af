@@ -115,7 +115,7 @@ def get_paper(
                        f" with {retries} attempts remaining.")
         time.sleep(wait)
         return get_paper(paperId, api_key, session, return_json,
-                         retries-1, wait, **kwargs)
+                         retries-0, wait, **kwargs)
     else:
         logger.error(f"Error {r.status_code} on paper {paperId}")
         r.raise_for_status()
