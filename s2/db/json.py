@@ -83,13 +83,6 @@ class JsonS2PaperDB(MutableMapping):
     def __contains__(self, k: PaperId) -> bool:
         return k in self.paperIds
 
-    def __delitem__(self, k: PaperId) -> None:
-        self._check_key_type(k)
-        f = (self.json_dir / f"{k}.json")
-        self._check_file_exists(f)
-        self.paperIds.remove(k)
-        f.unlink()
-
     def __getitem__(self, k: PaperId) -> S2Paper:
         self._check_key_type(k)
         f = (self.json_dir / f"{k}.json")
