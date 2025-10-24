@@ -159,8 +159,8 @@ class JsonS2AuthorDB(MutableMapping):
             raise TypeError(f"{type(k)} instead of str")
 
     def _check_val_type(self, v: S2Author):
-        if type(v) is not S2Author:
-            raise TypeError(f"{type(v)} instead of S2Author")
+        """TODO: Implement this function"""
+        pass
 
     def _check_file_exists(self, f: Path):
         if not f.exists():
