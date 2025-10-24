@@ -11,13 +11,10 @@ PARTNER_URL = "https://partner.semanticscholar.org/v1"
 logger = logging.getLogger('s2')
 
 
-def build_url(
-        api_id: str,
-        endpoint: str = 'paper',
-        partner: bool = False,
-) -> str:
+def build_url(api_id: str, endpoint: str='paper', partner: bool=False) ->str:
     """ Build url for different endpoints and api identifiers"""
-    return f"{PARTNER_URL if partner else API_URL}/{endpoint}/{api_id}"
+    base_url = PARTNER_URL if partner else API_URL
+    return f"{base_url}/{endpoint}/{api_id}"
 
 
 def build_session(
