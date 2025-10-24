@@ -109,7 +109,7 @@ def get_paper(
         else:
             return S2Paper(**r.json())
     # I found I was getting 403 Forbidden errors when exceeding rate limits
-    elif r.status_code in [429, 403] and retries > 0:
+    elif retries > 0 and r.status_code in [429, 403]:
         logger.warning(f"Error {r.status_code} on paper {paperId}: "
                        f" sleeping for {wait} seconds"
                        f" with {retries} attempts remaining.")
