@@ -166,10 +166,6 @@ class JsonS2AuthorDB(MutableMapping):
         if not f.exists():
             raise KeyError(f.stem)
 
-    def _check_key_value(self, k: AuthorId, v: S2Author):
-        if v.authorId and v.authorId != k:
-            raise KeyError(f"Provided key {k} for S2Author with id {v.authorId}")
-
     def __contains__(self, k: AuthorId) -> bool:
         return k in self.authorIds
 
