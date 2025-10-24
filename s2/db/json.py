@@ -22,7 +22,7 @@ AuthorId = str
 #       whatever gets implemented should be consistent with the s2.api interface
 
 
-class JsonS2PaperDB(MutableMapping):
+class JsonS2PaperDB():
     """Dict-like interface to store S2Papers as jsons and retrieve as S2Papers
 
     Note:
