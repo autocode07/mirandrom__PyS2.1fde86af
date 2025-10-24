@@ -187,7 +187,8 @@ class JsonS2AuthorDB(MutableMapping):
         return S2Author(**json.loads(f.read_text()))
 
     def __len__(self) -> int:
-        return len(self.authorIds)
+        """TODO: Implement this function"""
+        pass
 
     def __iter__(self) -> Iterator[PaperId]:
         return self.authorIds.__iter__()
